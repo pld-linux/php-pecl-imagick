@@ -10,7 +10,7 @@ Summary:	%{modname} - PHP wrapper to the Image Magick Library
 Summary(pl.UTF-8):	%{modname} - PHP-owy wrapper do biblioteki Image Magick
 Name:		%{php_name}-pecl-%{modname}
 Version:	3.8.1
-Release:	1
+Release:	2
 License:	PHP 3.01
 Group:		Development/Languages/PHP
 Source0:	https://pecl.php.net/get/%{modname}-%{version}.tgz
@@ -18,6 +18,7 @@ Source0:	https://pecl.php.net/get/%{modname}-%{version}.tgz
 Patch0:		skip_version_check.patch
 Patch1:		build.patch
 Patch2:		php86-offsetof.patch
+Patch3:		php5-minver.patch
 URL:		https://pecl.php.net/package/imagick
 BuildRequires:	%{php_name}-cli
 BuildRequires:	%{php_name}-devel >= 4:5.3
@@ -70,6 +71,7 @@ mv %{modname}-%{version}/* .
 %patch -P0 -p1
 %patch -P1 -p1
 %patch -P2 -p1
+%patch -P3 -p1
 
 xfail() {
 	local t=$1
@@ -130,6 +132,41 @@ Test Imagick::optimizeimagelayers and Imagick::optimizeimagetransparency [tests/
 
 # php73/x32
 Test PHP bug #59378 writing to php://memory is incomplete [tests/bug59378.phpt]
+
+# ::class needs PHP 5.5
+%if "%php_major_version.%php_minor_version" < "5.5"
+Imagick::setResourceLimit test [tests/014-setresourcelimit.phpt]
+%endif
+
+# tests use PHP 5.4 syntax (short arrays), functions.inc too, which breaks SKIPIF
+%if "%php_major_version.%php_minor_version" == "5.3"
+Test functionimage [tests/025-function-image.phpt]
+Test Imagick, borderImageWithComposite [tests/039_Imagick_borderImage_im7.phpt]
+Test Imagick, clutImage [tests/042_Imagick_clutImage_basic.phpt]
+Test Imagick, clutImageWithInterpolate [tests/042_Imagick_clutImage_im7.phpt]
+Test Imagick, convolveImage [tests/047_Imagick_convolveImage_6.phpt]
+Test Imagick, frameImageWithComposite [tests/077_Imagick_frameImage_im7.phpt]
+Test Imagick, implodeImageWithMethod [tests/088_Imagick_implodeImageWithMethod_basic.phpt]
+Test Imagick, medianFilterImage [tests/089_Imagick_medianFilterImage_basic.phpt]
+Test Imagick, orderedPosterizeImage [tests/098_Imagick_orderedPosterizeImage_basic.phpt]
+Test Imagick, radialBlurImage [tests/102_Imagick_radialBlurImage_basic.phpt]
+Test Imagick, reduceNoiseImage [tests/106_Imagick_reduceNoiseImage_basic.phpt]
+Test Imagick, recolorImage [tests/107_Imagick_recolorImage_basic.phpt]
+Test Imagick, setImageBias [tests/121_Imagick_setImageBias_basic.phpt]
+Test Imagick, setImageClipMask [tests/123_Imagick_setImageClipMask_basic.phpt]
+Test Imagick, transformImage [tests/159_Imagick_transformImage_basic.phpt]
+Test ImagickDraw, matte [tests/180_ImagickDraw_matte_basic.phpt]
+Testing ImagickPixel with unitialized pixel_wand [tests/275_ImagickPixel_unitializedObjects.phpt]
+Test that reflection can get default values [tests/291_reflection.phpt]
+Test iterating over images works [tests/292_index_iterator.phpt]
+Test Imagick, getImageKurtosis [tests/316_Imagick_getImageKurtosis.phpt]
+Test Imagick, getImageMean [tests/317_Imagick_getImageMean.phpt]
+Test Imagick, getImageRange [tests/318_Imagick_getImageRange.phpt]
+Test Imagick, getOptions [tests/320_Imagick_getOptions.phpt]
+Test Imagick, polynomialImage [tests/324_Imagick_polynomialImage.phpt]
+Test Imagick, polaroidImage [tests/327_Imagick_polaroidImage_basic.phpt]
+Test Imagick, polaroidWithTextAndMethod [tests/328_Imagick_polaroidImageWithTextAndMethod_basic.phpt]
+%endif
 
 # php 7.4, 8.0
 %if "%php_major_version.%php_minor_version" == "7.4"

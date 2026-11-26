@@ -1,0 +1,22 @@
+# upstream raised the minimum to 5.6 only in config.m4 (8c5b4ea6), the code still has PHP < 5.6 paths
+
+--- imagick-3.8.1.orig/config.m4	2025-11-26 22:38:21.000000000 +0100
++++ imagick-3.8.1/config.m4	2026-11-26 12:33:28.985897031 +0100
+@@ -20,7 +20,7 @@
+ #
+ # PHP minimum version
+ #
+-  AC_MSG_CHECKING([PHP version is at least 5.6.0])
++  AC_MSG_CHECKING([PHP version is at least 5.3.2])
+ 
+   if test -z "${PHP_VERSION_ID}"; then
+     if test -z "${PHP_CONFIG}"; then
+@@ -36,7 +36,7 @@
+     PHP_IMAGICK_FOUND_VERSION="${PHP_VERSION}"
+   fi
+ 
+-  if test "$PHP_IMAGICK_FOUND_VERNUM" -ge "50600"; then
++  if test "$PHP_IMAGICK_FOUND_VERNUM" -ge "50302"; then
+     AC_MSG_RESULT(yes. found $PHP_IMAGICK_FOUND_VERSION)
+   else
+     AC_MSG_ERROR(no. found $PHP_IMAGICK_FOUND_VERSION)
