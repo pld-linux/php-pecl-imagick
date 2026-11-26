@@ -9,14 +9,15 @@
 Summary:	%{modname} - PHP wrapper to the Image Magick Library
 Summary(pl.UTF-8):	%{modname} - PHP-owy wrapper do biblioteki Image Magick
 Name:		%{php_name}-pecl-%{modname}
-Version:	3.8.0
+Version:	3.8.1
 Release:	1
 License:	PHP 3.01
 Group:		Development/Languages/PHP
 Source0:	https://pecl.php.net/get/%{modname}-%{version}.tgz
-# Source0-md5:	e6185b1412e65a91e598d1c79a00aeb9
+# Source0-md5:	aadbb5ad3db484e19bb6ba39aa2cd4a0
 Patch0:		skip_version_check.patch
 Patch1:		build.patch
+Patch2:		php86-offsetof.patch
 URL:		https://pecl.php.net/package/imagick
 BuildRequires:	%{php_name}-cli
 BuildRequires:	%{php_name}-devel >= 4:5.3
@@ -68,6 +69,7 @@ To rozszerzenie ma w PECL status: %{status}.
 mv %{modname}-%{version}/* .
 %patch -P0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
 
 xfail() {
 	local t=$1
@@ -89,6 +91,8 @@ while read line; do
 done << 'EOF'
 
 # skip failing tests
+# ImageMagick >= 7.1.2 changed fuzz distance, https://github.com/Imagick/imagick/issues/737
+Test ImagickPixel::isPixelSimilar [tests/024-ispixelsimilar.phpt]
 Test Imagick, annotateImage [tests/034_Imagick_annotateImage_basic.phpt]
 Test Imagick, setRegistry and getRegistry [tests/150_Imagick_setregistry.phpt]
 Test ImagickDraw, composite [tests/177_ImagickDraw_composite_basic.phpt]
